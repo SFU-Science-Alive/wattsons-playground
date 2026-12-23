@@ -318,6 +318,23 @@ const functionsBuild = () =>
     entryPoints: ['src/livecodes/utils/compression.ts'],
   });
 
+// Science Alive fork (hello-wattson#1337): one self-contained page, since /livecodes/* is cached for a year.
+const savedProjectsBuild = async () => {
+  const built = await esbuild.build({
+    ...baseOptions,
+    format: 'iife',
+    entryPoints: ['src/livecodes/saved-projects.page.ts'],
+    write: false,
+  });
+  const html = await fs.promises.readFile('src/livecodes/html/saved-projects.html', 'utf8');
+  const script = uint8arrayToString(built.outputFiles[0].contents);
+  await fs.promises.writeFile(
+    path.resolve(outDir, 'saved-projects.html'),
+    html.replace('/*{{script}}*/', () => script),
+    'utf8',
+  );
+};
+
 const stylesBuild = () => buildStyles(devMode);
 
 prepareDir().then(async () => {
@@ -329,6 +346,7 @@ prepareDir().then(async () => {
     stylesBuild(),
     sdkBuild(),
     buildI18n(),
+    savedProjectsBuild(),
   ]).then(async () => {
     if (!devMode) {
       functionsBuild();
