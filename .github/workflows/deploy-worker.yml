@@ -31,6 +31,8 @@ jobs:
 
       - name: Build
         run: npm run build:cloudflare
+        env:
+          SA_BUILD: staging # /saved-projects answers the staging site only (hello-wattson#1337)
 
       - name: Mark staging noindex
         run: |

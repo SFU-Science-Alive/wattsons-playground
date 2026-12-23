@@ -123,6 +123,8 @@ const getEnvVars = (/** @type {boolean} */ devMode) => {
     'process.env.SANDBOX_HOST_NAME': JSON.stringify(String(selfHostedSandboxHostName)),
     'process.env.SANDBOX_PORT': JSON.stringify(String(selfHostedSandboxPort)),
     'process.env.FIREBASE_CONFIG': JSON.stringify(String(firebaseConfig)),
+    // Science Alive fork (hello-wattson#1337): which site may read /saved-projects; the staging deploy sets SA_BUILD.
+    'process.env.SA_BUILD': JSON.stringify(devMode ? 'dev' : process.env.SA_BUILD || 'live'),
     define: 'undefined', // prevent using AMD (e.g. in lz-string),
   };
 };
